@@ -1,0 +1,16 @@
+let mongoose=require("mongoose")
+let express=require("express")
+let cors=require("cors")
+const rt = require("./routes/rt")
+mongoose.connect("mongodb://localhost:27017/Ecommerce").then(()=>{
+    console.log("Database connection ok")
+})
+let app=express()
+app.listen(5000,()=>{
+    console.log("Server is running on port 5000")
+})
+app.use(express.json())
+app.use(express.urlencoded({"extended":true}))
+app.use(cors())
+app.use("/pimgs",express.static("./prodimgs"))
+app.use("/",rt)
